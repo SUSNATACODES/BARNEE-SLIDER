@@ -1,0 +1,328 @@
+/**
+ * Birthday Website - Themes Stylesheet
+ * Dark/Light mode and seasonal themes
+ */
+
+/* ============================
+   THEME TOGGLE BUTTON
+   ============================ */
+.theme-toggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--secondary);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.theme-toggle.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.theme-toggle-slider {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.theme-toggle.active .theme-toggle-slider {
+  transform: translateX(24px);
+}
+
+/* ============================
+   DARK MODE OVERRIDES
+   ============================ */
+[data-theme="dark"] .hero-bg-gradient {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 244, 184, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(255, 214, 232, 0.12) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .letter-card {
+  background: var(--surface);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .story-card {
+  background: var(--surface);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .wish-card {
+  background: var(--surface);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .quiz-option {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .timeline-content {
+  background: var(--glass-bg);
+}
+
+[data-theme="dark"] .wish-input,
+[data-theme="dark"] .wish-textarea {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .wish-input:focus,
+[data-theme="dark"] .wish-textarea:focus {
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .main-footer {
+  background: var(--background-alt);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .loading-screen {
+  background: var(--background);
+}
+
+[data-theme="dark"] .lightbox {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+/* ============================
+   SEASONAL THEMES
+   ============================ */
+
+/* Spring Theme */
+[data-theme="spring"] {
+  --primary: #FF85A2;
+  --primary-light: #FFB3C6;
+  --primary-dark: #E85A8A;
+  --secondary: #E8F5E9;
+  --accent: #FFF9C4;
+  --background: #FFF8F0;
+}
+
+/* Summer Theme */
+[data-theme="summer"] {
+  --primary: #FF9F43;
+  --primary-light: #FFB974;
+  --primary-dark: #E88928;
+  --secondary: #FFF3E0;
+  --accent: #FFE082;
+  --background: #FFFDF5;
+}
+
+/* Autumn Theme */
+[data-theme="autumn"] {
+  --primary: #E17055;
+  --primary-light: #F38C6F;
+  --primary-dark: #C65D43;
+  --secondary: #FCEADE;
+  --accent: #FFD89E;
+  --background: #FFFAF5;
+}
+
+/* Winter Theme */
+[data-theme="winter"] {
+  --primary: #74B9FF;
+  --primary-light: #A3D0FF;
+  --primary-dark: #5A9FE8;
+  --secondary: #E3F2FD;
+  --accent: #BBDEFB;
+  --background: #F5FAFF;
+}
+
+/* ============================
+   GRADIENT TEXT
+   ============================ */
+.gradient-text {
+  background: var(--primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-rainbow {
+  background: var(--primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================
+   GRADIENT BACKGROUNDS
+   ============================ */
+.gradient-bg {
+  background: var(--primary);
+}
+
+.gradient-bg-soft {
+  background: var(--primary);
+}
+
+/* ============================
+   GLASSMORPHISM VARIATIONS
+   ============================ */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+[data-theme="dark"] .glass-strong {
+  background: rgba(40, 20, 30, 0.9);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .glass-subtle {
+  background: rgba(40, 20, 30, 0.4);
+}
+
+/* ============================
+   BUTTON VARIATIONS
+   ============================ */
+.btn-gradient {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+}
+
+.btn-gradient:hover {
+  box-shadow: 0 6px 25px rgba(255, 107, 157, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: var(--secondary);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ============================
+   CARD VARIATIONS
+   ============================ */
+.card-gradient {
+  background: var(--primary);
+  color: white;
+}
+
+.card-gradient h3,
+.card-gradient p {
+  color: white;
+}
+
+/* ============================
+   SECTION BACKGROUNDS
+   ============================ */
+.section-gradient {
+  background: var(--primary);
+}
+
+.section-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* ============================
+   ANIMATED GRADIENT BORDER
+   ============================ */
+.animated-border {
+  position: relative;
+  background: var(--background);
+  border-radius: var(--radius-lg);
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--primary);
+  border-radius: calc(var(--radius-lg) + 2px);
+  z-index: -1;
+  animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ============================
+   NEON EFFECT (DARK MODE)
+   ============================ */
+[data-theme="dark"] .neon {
+  text-shadow:
+    0 0 5px var(--primary),
+    0 0 10px var(--primary),
+    0 0 20px var(--primary),
+    0 0 40px var(--primary);
+}
+
+[data-theme="dark"] .neon-border {
+  box-shadow:
+    0 0 5px var(--primary),
+    inset 0 0 5px var(--primary);
+  border-color: var(--primary);
+}
+
+/* ============================
+   TRANSPARENT CARDS
+   ============================ */
+.transparent-card {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(5px);
+}
+
+/* ============================
+   MINIMAL CARD
+   ============================ */
+.minimal-card {
+  background: var(--surface);
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}

@@ -1,0 +1,107 @@
+{
+  "memories": [
+    {
+      "id": 1,
+      "date": "January 2020",
+      "title": "The Day We Met",
+      "description": "That magical moment when our eyes first met and something beautiful began.",
+      "category": "milestone",
+      "image": "assets/images/gallery/photo1.jpg"
+    },
+    {
+      "id": 2,
+      "date": "March 2020",
+      "title": "Our First Coffee Date",
+      "description": "Hours of conversation over steaming cups of coffee, sharing dreams and laughter.",
+      "category": "moment",
+      "image": "assets/images/gallery/photo4.jpg"
+    },
+    {
+      "id": 3,
+      "date": "June 2020",
+      "title": "First Adventure Together",
+      "description": "A spontaneous weekend getaway that turned into unforgettable memories.",
+      "category": "adventure",
+      "image": "assets/images/gallery/photo2.jpg"
+    },
+    {
+      "id": 4,
+      "date": "December 2020",
+      "title": "Holiday Magic",
+      "description": "Celebrating our first holiday season together with warmth and joy.",
+      "category": "celebration",
+      "image": "assets/images/gallery/photo3.jpg"
+    },
+    {
+      "id": 5,
+      "date": "April 2021",
+      "title": "Overcoming Challenges",
+      "description": "Growing stronger together through every trial and tribulation.",
+      "category": "milestone",
+      "image": "assets/images/gallery/photo5.jpg"
+    },
+    {
+      "id": 6,
+      "date": "August 2021",
+      "title": "Summer of Dreams",
+      "description": "Beach days, sunset walks, and midnight conversations under the stars.",
+      "category": "adventure",
+      "image": "assets/images/gallery/photo6.jpg"
+    },
+    {
+      "id": 7,
+      "date": "January 2022",
+      "title": "New Year, New Memories",
+      "description": "Setting goals and promising to make every moment count.",
+      "category": "celebration",
+      "image": "assets/images/gallery/photo7.jpg"
+    },
+    {
+      "id": 8,
+      "date": "Today",
+      "title": "Celebrating You",
+      "description": "Another year of your beautiful life, and so many more to come!",
+      "category": "celebration",
+      "image": "assets/images/gallery/photo8.jpg"
+    }
+  ],
+  "jarMemories": [
+    "The first time we met, I knew something special was about to begin...",
+    "Remember that rainy day when we danced in the puddles?",
+    "Your smile on that summer afternoon is etched in my heart forever.",
+    "The way you laughed at my terrible jokes made my day.",
+    "Our midnight conversations are my favorite memories.",
+    "That surprise you planned for me still brings tears to my eyes.",
+    "Every moment spent with you is a treasure I hold dear.",
+    "Your kindness and warmth make the world a better place.",
+    "I still remember the first gift you gave me.",
+    "Our adventures together have been nothing short of magical."
+  ],
+  "quizQuestions": [
+    {
+      "question": "What is Barnali's favorite color?",
+      "options": ["Pink", "Blue", "Purple", "Yellow"],
+      "correct": 0
+    },
+    {
+      "question": "What is their favorite food?",
+      "options": ["Pizza", "Sushi", "Chocolate Cake", "Burgers"],
+      "correct": 2
+    },
+    {
+      "question": "What is their dream vacation destination?",
+      "options": ["Paris", "Maldives", "Japan", "New York"],
+      "correct": 1
+    },
+    {
+      "question": "What is their favorite season?",
+      "options": ["Spring", "Summer", "Autumn", "Winter"],
+      "correct": 0
+    },
+    {
+      "question": "What hobby do they enjoy most?",
+      "options": ["Reading", "Photography", "Cooking", "Dancing"],
+      "correct": 1
+    }
+  ]
+}

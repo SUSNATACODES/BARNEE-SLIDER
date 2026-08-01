@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Photo Gallery | Happy Birthday Barnali</title>
+  <meta name="description" content="A beautiful collection of memories and moments celebrating Barnali.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo Gallery | Birthday Celebration">
+  <meta property="og:description" content="Beautiful memories captured in photos.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/icons/favicon.svg">
+  <meta name="theme-color" content="#FF6B9D">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- 3D Carousel Styles (Adapted from SUSNATA CODES) -->
+  <style>
+    /* 3D Carousel - Premium Gallery Experience */
+    .carousel-3d-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1rem 3rem;
+    }
+
+    .carousel-3d {
+      position: relative;
+      z-index: 1;
+      height: 60vh;
+      min-height: 400px;
+      width: 100%;
+      max-width: 1200px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .carousel-item {
+      --items: 10;
+      --width: clamp(150px, 25vw, 280px);
+      --height: clamp(200px, 35vw, 380px);
+      --x: calc(var(--active) * 800%);
+      --y: calc(var(--active) * 200%);
+      --rot: calc(var(--active) * 120deg);
+      --opacity: calc(var(--zIndex) / var(--items) * 3 - 2);
+      overflow: hidden;
+      position: absolute;
+      z-index: var(--zIndex);
+      width: var(--width);
+      height: var(--height);
+      margin: calc(var(--height) * -0.5) 0 0 calc(var(--width) * -0.5);
+      border-radius: 16px;
+      top: 50%;
+      left: 50%;
+      user-select: none;
+      transform-origin: 0% 100%;
+      box-shadow: 0 10px 50px 10px rgba(255, 107, 157, 0.2);
+      background: var(--background);
+      pointer-events: all;
+      transform: translate(var(--x), var(--y)) rotate(var(--rot));
+      transition: transform 0.8s cubic-bezier(0, 0.02, 0, 1);
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .carousel-item {
+      box-shadow: 0 10px 50px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel-item .carousel-box {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.8s cubic-bezier(0, 0.02, 0, 1);
+      opacity: var(--opacity);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .carousel-item .carousel-box::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.5));
+      pointer-events: none;
+    }
+
+    .carousel-item .title {
+      position: absolute;
+      z-index: 2;
+      color: #fff;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      transition: opacity 0.8s cubic-bezier(0, 0.02, 0, 1);
+      font-size: clamp(16px, 2.5vw, 24px);
+      font-family: var(--font-heading);
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+      line-height: 1.3;
+    }
+
+    .carousel-item .num {
+      position: absolute;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.6);
+      top: 15px;
+      left: 20px;
+      transition: opacity 0.8s cubic-bezier(0, 0.02, 0, 1);
+      font-size: clamp(24px, 6vw, 64px);
+      font-family: var(--font-elegant);
+      font-weight: 700;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Carousel Instructions */
+    .carousel-instructions {
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      z-index: 2;
+    }
+
+    /* Custom Cursor for Carousel */
+    .cursor {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      --size: 40px;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 107, 157, 0.4);
+      margin: calc(var(--size) * -0.5) 0 0 calc(var(--size) * -0.5);
+      transition: transform 0.85s cubic-bezier(0, 0.02, 0, 1);
+      display: none;
+      pointer-events: none;
+    }
+
+    @media (pointer: fine) {
+      .cursor {
+        display: block;
+      }
+    }
+
+    .cursor2 {
+      --size: 8px;
+      background: var(--primary);
+      border: none;
+      transition-duration: 0.7s;
+    }
+
+    /* Masonry Gallery Styles */
+    .masonry-gallery-section {
+      padding: 3rem 1rem;
+    }
+
+    .masonry-gallery {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .masonry-item {
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .masonry-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+    }
+
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Mobile optimizations for carousel */
+    @media (max-width: 767px) {
+      .carousel-3d {
+        height: 50vh;
+        min-height: 350px;
+      }
+
+      .carousel-item {
+        --width: clamp(140px, 60vw, 250px);
+        --height: clamp(180px, 70vw, 320px);
+        border-radius: 12px;
+      }
+
+      .carousel-item .title {
+        font-size: 14px;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+      }
+
+      .carousel-item .num {
+        font-size: 32px;
+        top: 10px;
+        left: 12px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-item {
+        transition: none;
+      }
+    }
+  </style>
+
+  <style>
+    /* Critical CSS */
+    .loading-screen { position: fixed; inset: 0; background: #FFF9FB; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: #FF6B9D; z-index: 9999; width: 0%; }
+    .main-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 2rem; }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" role="status" aria-label="Loading">
+    <div class="loading-cake">
+      <div class="candle"></div>
+      <div class="cake-frosting"></div>
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
+    </div>
+    <div class="loading-text">Loading gallery<span class="loading-dots"></span></div>
+    <div class="loading-progress">
+      <div class="loading-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="main-header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-text" aria-label="Home">Barnali</a>
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="memories.html" class="nav-link">Memories</a>
+        <a href="stories.html" class="nav-link">Stories</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon">🌙</span></button>
+        <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span>Home</span></a>
+      <a href="gallery.html" class="bottom-nav-item active"><span class="nav-icon">📸</span><span>Gallery</span></a>
+      <a href="memories.html" class="bottom-nav-item"><span class="nav-icon">💌</span><span>Memories</span></a>
+      <a href="wishes.html" class="bottom-nav-item"><span class="nav-icon">🎵</span><span>Wishes</span></a>
+      <a href="about.html" class="bottom-nav-item"><span class="nav-icon">🎁</span><span>Surprise</span></a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 3D Carousel Section -->
+    <section class="carousel-3d-section" id="carousel">
+      <div class="floating-container" data-float-emoji="📸" data-float-count="4" aria-hidden="true"></div>
+
+      <h2 class="section-title animate-on-scroll" style="margin-bottom: 0.5rem;">3D Photo Gallery</h2>
+      <p class="section-subtitle animate-on-scroll">Scroll, drag, or click to explore</p>
+
+      <div class="carousel-3d" role="region" aria-label="3D photo carousel">
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">Hey You, Beautiful Soul</div>
+            <div class="num">01</div>
+            <img src="assets/images/gallery/photo1.jpg" alt="Beautiful memory 1" loading="eager">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">I Need To Say Something</div>
+            <div class="num">02</div>
+            <img src="assets/images/gallery/photo2.jpg" alt="Beautiful memory 2" loading="eager">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">Keep Sliding, Do Not Stop</div>
+            <div class="num">03</div>
+            <img src="assets/images/gallery/photo3.jpg" alt="Beautiful memory 3" loading="eager">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">You Are Truly So Amazing</div>
+            <div class="num">04</div>
+            <img src="assets/images/gallery/photo4.jpg" alt="Beautiful memory 4" loading="eager">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">Cutest Smile, Sweetest Heart</div>
+            <div class="num">05</div>
+            <img src="assets/images/gallery/photo5.jpg" alt="Beautiful memory 5" loading="eager">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">You Make Everything Better</div>
+            <div class="num">06</div>
+            <img src="assets/images/gallery/photo6.jpg" alt="Beautiful memory 6" loading="lazy">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">Since Meeting You, Sunshine</div>
+            <div class="num">07</div>
+            <img src="assets/images/gallery/photo7.jpg" alt="Beautiful memory 7" loading="lazy">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">I Feel Lucky Every Day</div>
+            <div class="num">08</div>
+            <img src="assets/images/gallery/photo8.jpg" alt="Beautiful memory 8" loading="lazy">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">You Are My Favorite Person</div>
+            <div class="num">09</div>
+            <img src="assets/images/gallery/photo1.jpg" alt="Beautiful memory 9" loading="lazy">
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-box">
+            <div class="title">Thank You For Being You</div>
+            <div class="num">10</div>
+            <img src="assets/images/gallery/photo2.jpg" alt="Beautiful memory 10" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <p class="carousel-instructions animate-on-scroll">
+        🖱️ Scroll or drag to navigate &bull; 👆 Click a card to focus
+      </p>
+
+      <!-- Custom Cursor -->
+      <div class="cursor" aria-hidden="true"></div>
+      <div class="cursor cursor2" aria-hidden="true"></div>
+    </section>
+
+    <!-- Masonry Grid Section -->
+    <section class="masonry-gallery-section" id="masonry">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">All Memories</h2>
+        <p class="section-subtitle animate-on-scroll">Every moment is precious</p>
+
+        <div class="gallery-filters animate-on-scroll">
+          <button class="filter-btn active" data-filter="all">All Photos</button>
+          <button class="filter-btn" data-filter="moments">Moments</button>
+          <button class="filter-btn" data-filter="adventures">Adventures</button>
+          <button class="filter-btn" data-filter="celebrations">Celebrations</button>
+        </div>
+
+        <div class="gallery-grid stagger-children">
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo1.jpg">
+            <img src="assets/images/gallery/photo1.jpg" alt="Special moment" loading="lazy">
+            <div class="gallery-item-overlay"><span>Sunny Day Together</span></div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo2.jpg">
+            <img src="assets/images/gallery/photo2.jpg" alt="Adventure" loading="lazy">
+            <div class="gallery-item-overlay"><span>Mountain Adventure</span></div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo3.jpg">
+            <img src="assets/images/gallery/photo3.jpg" alt="Celebration" loading="lazy">
+            <div class="gallery-item-overlay"><span>Birthday Celebration</span></div>
+          </div>
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo4.jpg">
+            <img src="assets/images/gallery/photo4.jpg" alt="Quiet moment" loading="lazy">
+            <div class="gallery-item-overlay"><span>Coffee Date</span></div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo5.jpg">
+            <img src="assets/images/gallery/photo5.jpg" alt="Travel" loading="lazy">
+            <div class="gallery-item-overlay"><span>Beach Sunset</span></div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo6.jpg">
+            <img src="assets/images/gallery/photo6.jpg" alt="Party" loading="lazy">
+            <div class="gallery-item-overlay"><span>Festival Fun</span></div>
+          </div>
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo7.jpg">
+            <img src="assets/images/gallery/photo7.jpg" alt="Memory" loading="lazy">
+            <div class="gallery-item-overlay"><span>Park Stroll</span></div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo8.jpg">
+            <img src="assets/images/gallery/photo8.jpg" alt="Trip" loading="lazy">
+            <div class="gallery-item-overlay"><span>City Exploration</span></div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo1.jpg">
+            <img src="assets/images/gallery/photo1.jpg" alt="Special day" loading="lazy">
+            <div class="gallery-item-overlay"><span>Anniversary Dinner</span></div>
+          </div>
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo2.jpg">
+            <img src="assets/images/gallery/photo2.jpg" alt="Candid" loading="lazy">
+            <div class="gallery-item-overlay"><span>Candid Laugh</span></div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo3.jpg">
+            <img src="assets/images/gallery/photo3.jpg" alt="Road trip" loading="lazy">
+            <div class="gallery-item-overlay"><span>Road Trip Vibes</span></div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo4.jpg">
+            <img src="assets/images/gallery/photo4.jpg" alt="Holiday" loading="lazy">
+            <div class="gallery-item-overlay"><span>Holiday Cheer</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-social">
+        <a href="#" class="footer-social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="footer-social-link" aria-label="Facebook">💬</a>
+        <a href="#" class="footer-social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="footer-social-link" aria-label="GitHub">💻</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="memories.html">Memories</a>
+        <a href="stories.html">Stories</a>
+        <a href="wishes.html">Wishes</a>
+      </nav>
+      <p class="footer-text">Made with ❤️ for Barnee</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-label="Image preview" aria-modal="true">
+    <button class="lightbox-close" aria-label="Close preview">✕</button>
+    <img class="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <!-- Confetti Container -->
+  <div class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Music Player -->
+  <div class="music-player collapsed">
+    <div class="music-player-header">
+      <span class="music-player-title">🎵 Now Playing</span>
+      <button class="music-player-toggle" aria-label="Toggle player">🎵</button>
+    </div>
+    <div class="music-player-body">
+      <div class="music-track-info">
+        <div class="music-track-name">Happy Birthday</div>
+        <div class="music-track-artist">Traditional</div>
+      </div>
+      <div class="music-progress"><div class="music-progress-bar"></div></div>
+      <div class="music-controls">
+        <button class="music-btn prev-btn" aria-label="Previous">⏮</button>
+        <button class="music-btn play-btn" aria-label="Play/Pause">▶</button>
+        <button class="music-btn next-btn" aria-label="Next">⏭</button>
+      </div>
+      <div class="music-playlist"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

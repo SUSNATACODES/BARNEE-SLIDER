@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Wishes & Quiz | Happy Birthday Barnali</title>
+  <meta name="description" content="Leave birthday wishes and take a fun quiz about Barnali.">
+  <meta property="og:title" content="Wishes & Quiz | Birthday Celebration">
+  <meta property="og:description" content="Send wishes and test your knowledge.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/images/icons/favicon.svg">
+  <meta name="theme-color" content="#FF6B9D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>.loading-screen{position:fixed;inset:0;background:#FFF9FB;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center}.scroll-progress{position:fixed;top:0;left:0;height:3px;background:#FF6B9D;z-index:9999;width:0%}.main-header{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 2rem}</style>
+</head>
+<body>
+  <div class="loading-screen" role="status" aria-label="Loading">
+    <div class="loading-cake"><div class="candle"></div><div class="cake-frosting"></div><div class="cake-top"></div><div class="cake-body"></div></div>
+    <div class="loading-text">Loading<span class="loading-dots"></span></div>
+    <div class="loading-progress"><div class="loading-progress-bar"></div></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="main-header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-text" aria-label="Home">Barnali</a>
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="memories.html" class="nav-link">Memories</a>
+        <a href="stories.html" class="nav-link">Stories</a>
+        <a href="wishes.html" class="nav-link active">Wishes</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon">🌙</span></button>
+        <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span>Home</span></a>
+      <a href="gallery.html" class="bottom-nav-item"><span class="nav-icon">📸</span><span>Gallery</span></a>
+      <a href="memories.html" class="bottom-nav-item"><span class="nav-icon">💌</span><span>Memories</span></a>
+      <a href="wishes.html" class="bottom-nav-item active"><span class="nav-icon">🎵</span><span>Wishes</span></a>
+      <a href="about.html" class="bottom-nav-item"><span class="nav-icon">🎁</span><span>Surprise</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section" style="min-height: 50vh; padding-top: 7rem;">
+      <div class="hero-bg" aria-hidden="true"><div class="hero-bg-gradient"></div></div>
+      <div class="hero-content">
+        <h1 class="hero-title" style="font-size: clamp(2.5rem, 7vw, 4rem);">Wishes & Fun</h1>
+        <p class="hero-subtitle">Leave a wish or test how well you know Barnali</p>
+      </div>
+    </section>
+
+    <!-- Guest Wishes Wall -->
+    <section class="wishes-section" id="wishes">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Guest Wishes Wall</h2>
+        <p class="section-subtitle animate-on-scroll">Leave your heartfelt message for Barnali</p>
+
+        <div class="wishes-container">
+          <!-- Wish Form -->
+          <form class="wish-form animate-on-scroll" onsubmit="handleWishSubmit(event)">
+            <div class="wish-input-group">
+              <label for="wish-name">Your Name</label>
+              <input type="text" id="wish-name" class="wish-input" placeholder="Enter your name" required>
+            </div>
+            <div class="wish-input-group">
+              <label for="wish-message">Your Wish</label>
+              <textarea id="wish-message" class="wish-textarea" placeholder="Write your birthday wish here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Wish 💌</button>
+          </form>
+
+          <!-- Wishes Display -->
+          <div class="wishes-wall" id="wishesWall"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Quiz Section -->
+    <section class="quiz-section" id="quiz" style="background: var(--background-alt);">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">How Well Do You Know Barnali?</h2>
+        <p class="section-subtitle animate-on-scroll">Take this fun quiz and find out!</p>
+
+        <div class="quiz-container">
+          <!-- Quiz Start Screen -->
+          <div class="quiz-card animate-scale" id="quizStart">
+            <div style="text-align: center; padding: 2rem 0;">
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🎯</div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--primary); margin-bottom: 1rem;">Fun Quiz Challenge</h3>
+              <p style="color: var(--text-light); margin-bottom: 2rem;">10 questions to test how well you know Barnali. Are you ready?</p>
+              <button class="btn btn-primary" onclick="startQuiz()" style="font-size: 1.1rem; padding: 1rem 3rem;">Start Quiz!</button>
+            </div>
+          </div>
+
+          <!-- Quiz Question Area -->
+          <div id="quizArea" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-social">
+        <a href="#" class="footer-social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="footer-social-link" aria-label="Facebook">💬</a>
+        <a href="#" class="footer-social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="footer-social-link" aria-label="GitHub">💻</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="memories.html">Memories</a><a href="stories.html">Stories</a><a href="wishes.html">Wishes</a>
+      </nav>
+      <p class="footer-text">Made with ❤️ for barnee</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <div class="confetti-container" aria-hidden="true"></div>
+
+  <div class="music-player collapsed">
+    <div class="music-player-header">
+      <span class="music-player-title">🎵 Now Playing</span>
+      <button class="music-player-toggle" aria-label="Toggle player">🎵</button>
+    </div>
+    <div class="music-player-body">
+      <div class="music-track-info"><div class="music-track-name">Happy Birthday</div><div class="music-track-artist">Traditional</div></div>
+      <div class="music-progress"><div class="music-progress-bar"></div></div>
+      <div class="music-controls">
+        <button class="music-btn prev-btn" aria-label="Previous">⏮</button>
+        <button class="music-btn play-btn" aria-label="Play/Pause">▶</button>
+        <button class="music-btn next-btn" aria-label="Next">⏭</button>
+      </div>
+      <div class="music-playlist"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================
+    // WISHES SYSTEM
+    // ============================
+    const defaultWishes = [
+      { id: 1, name: 'Best Friend', message: 'Happy Birthday! Wishing you a year filled with joy, love, and countless beautiful memories. You deserve all the happiness in the world!', date: 'Today' },
+      { id: 2, name: 'Family', message: 'To the most wonderful person - may your special day be as amazing as you are. We love you so much!', date: 'Today' },
+      { id: 3, name: 'Secret Admirer', message: 'Every day with you is a gift. On your birthday, I wish you all the love your heart can hold.', date: 'Today' }
+    ];
+
+    function loadWishes() {
+      const wall = document.getElementById('wishesWall');
+      if (!wall) return;
+
+      let wishes = JSON.parse(localStorage.getItem('birthday-wishes') || '[]');
+      if (wishes.length === 0) {
+        wishes = defaultWishes;
+        localStorage.setItem('birthday-wishes', JSON.stringify(wishes));
+      }
+
+      wall.innerHTML = '';
+      wishes.forEach(wish => addWishCard(wish, wall));
+    }
+
+    function addWishCard(wish, container) {
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.dataset.wishId = wish.id;
+      card.innerHTML = `
+        <div class="wish-card-header">
+          <div class="wish-avatar">${wish.name.charAt(0).toUpperCase()}</div>
+          <div><div class="wish-author">${escapeHtml(wish.name)}</div><div class="wish-date">${wish.date}</div></div>
+        </div>
+        <div class="wish-message">${escapeHtml(wish.message)}</div>
+        <div class="wish-actions">
+          <button class="wish-action-btn" onclick="deleteWish(${wish.id})">Delete</button>
+        </div>
+      `;
+      container.appendChild(card);
+    }
+
+    function handleWishSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('wish-name');
+      const messageInput = document.getElementById('wish-message');
+      const name = nameInput.value.trim() || 'Anonymous';
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      const wish = {
+        id: Date.now(),
+        name: name,
+        message: message,
+        date: new Date().toLocaleDateString()
+      };
+
+      const wishes = JSON.parse(localStorage.getItem('birthday-wishes') || '[]');
+      wishes.unshift(wish);
+      localStorage.setItem('birthday-wishes', JSON.stringify(wishes));
+
+      const wall = document.getElementById('wishesWall');
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.style.animation = 'fadeInUp 0.5s ease';
+      card.dataset.wishId = wish.id;
+      card.innerHTML = `
+        <div class="wish-card-header">
+          <div class="wish-avatar">${wish.name.charAt(0).toUpperCase()}</div>
+          <div><div class="wish-author">${escapeHtml(wish.name)}</div><div class="wish-date">${wish.date}</div></div>
+        </div>
+        <div class="wish-message">${escapeHtml(wish.message)}</div>
+        <div class="wish-actions">
+          <button class="wish-action-btn" onclick="deleteWish(${wish.id})">Delete</button>
+        </div>
+      `;
+      wall.insertBefore(card, wall.firstChild);
+
+      e.target.reset();
+      showNotification('Wish added successfully!');
+    }
+
+    function deleteWish(id) {
+      let wishes = JSON.parse(localStorage.getItem('birthday-wishes') || '[]');
+      wishes = wishes.filter(w => w.id !== id);
+      localStorage.setItem('birthday-wishes', JSON.stringify(wishes));
+
+      const card = document.querySelector(`[data-wish-id="${id}"]`);
+      if (card) {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.8)';
+        setTimeout(() => card.remove(), 300);
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function showNotification(message) {
+      const existing = document.querySelector('.quiz-notification');
+      if (existing) existing.remove();
+      const notification = document.createElement('div');
+      notification.className = 'quiz-notification';
+      notification.style.cssText = 'position:fixed;top:100px;left:50%;transform:translateX(-50%);background:var(--primary,#FF6B9D);color:white;padding:1rem 2rem;border-radius:50px;font-weight:500;z-index:10001;animation:fadeInDown 0.5s ease;box-shadow:0 4px 20px rgba(255,107,157,0.4);';
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      setTimeout(() => {
+        notification.style.animation = 'fadeInUp 0.5s ease forwards';
+        setTimeout(() => notification.remove(), 500);
+      }, 2500);
+    }
+
+    // ============================
+    // QUIZ SYSTEM
+    // ============================
+    const quizQuestions = [
+      { question: "What is Barnali's favorite color?", options: ["Pink", "Blue", "Purple", "Yellow"], correct: 0 },
+      { question: "What is their favorite food?", options: ["Pizza", "Sushi", "Chocolate Cake", "Burgers"], correct: 2 },
+      { question: "What is their dream vacation destination?", options: ["Paris", "Maldives", "Japan", "New York"], correct: 1 },
+      { question: "What is their favorite season?", options: ["Spring", "Summer", "Autumn", "Winter"], correct: 0 },
+      { question: "What hobby do they enjoy most?", options: ["Reading", "Photography", "Cooking", "Dancing"], correct: 1 },
+      { question: "What is their favorite movie genre?", options: ["Romance", "Action", "Comedy", "Fantasy"], correct: 0 },
+      { question: "What type of music do they love?", options: ["Pop", "Classical", "Jazz", "Rock"], correct: 0 },
+      { question: "What is their favorite animal?", options: ["Cat", "Dog", "Dolphin", "Butterfly"], correct: 3 },
+      { question: "What is their biggest dream?", options: ["Travel the world", "Start a business", "Write a book", "All of the above"], correct: 3 },
+      { question: "What makes them happiest?", options: ["Time with loved ones", "Achieving goals", "Helping others", "All of these"], correct: 3 }
+    ];
+
+    let quizState = { currentQuestion: 0, score: 0, answers: [] };
+
+    function startQuiz() {
+      quizState = { currentQuestion: 0, score: 0, answers: [] };
+      document.getElementById('quizStart').style.display = 'none';
+      document.getElementById('quizArea').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = quizQuestions[quizState.currentQuestion];
+      const area = document.getElementById('quizArea');
+
+      area.innerHTML = `
+        <div class="quiz-card animate-fade-up">
+          <div class="quiz-progress">
+            ${quizQuestions.map((_, i) => `<div class="quiz-dot ${i === quizState.currentQuestion ? 'active' : i < quizState.currentQuestion ? 'answered' : ''}"></div>`).join('')}
+          </div>
+          <div style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Question ${quizState.currentQuestion + 1} of ${quizQuestions.length}</div>
+          <h3 class="quiz-question">${q.question}</h3>
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => `<button class="quiz-option" onclick="selectAnswer(${i})">${opt}</button>`).join('')}
+          </div>
+          <div style="text-align:center;margin-top:1rem;color:var(--text-muted);">Score: ${quizState.score}/${quizQuestions.length}</div>
+        </div>
+      `;
+    }
+
+    function selectAnswer(selectedIndex) {
+      const q = quizQuestions[quizState.currentQuestion];
+      const isCorrect = selectedIndex === q.correct;
+
+      if (isCorrect) quizState.score++;
+      quizState.answers.push({ question: quizState.currentQuestion, selected: selectedIndex, correct: isCorrect });
+
+      const options = document.querySelectorAll('.quiz-option');
+      options.forEach((opt, index) => {
+        opt.disabled = true;
+        if (index === q.correct) opt.classList.add('correct');
+        else if (index === selectedIndex && !isCorrect) opt.classList.add('wrong');
+      });
+
+      setTimeout(() => {
+        quizState.currentQuestion++;
+        if (quizState.currentQuestion < quizQuestions.length) {
+          showQuestion();
+        } else {
+          showQuizResults();
+        }
+      }, 1500);
+    }
+
+    function showQuizResults() {
+      const area = document.getElementById('quizArea');
+      const percentage = Math.round((quizState.score / quizQuestions.length) * 100);
+      let message = '', emoji = '';
+
+      if (percentage >= 90) { message = "Amazing! You know Barnali perfectly!"; emoji = "🌟"; }
+      else if (percentage >= 70) { message = "Great job! You know them pretty well!"; emoji = "🎉"; }
+      else if (percentage >= 50) { message = "Not bad! There's still more to learn!"; emoji = "😊"; }
+      else { message = "Time to spend more quality time together!"; emoji = "💝"; }
+
+      area.innerHTML = `
+        <div class="quiz-card animate-scale" style="text-align:center;padding:2rem;">
+          <div style="font-size:4rem;margin-bottom:1rem;">${emoji}</div>
+          <div style="font-family:var(--font-heading);font-size:3.5rem;color:var(--primary);">${quizState.score}/${quizQuestions.length}</div>
+          <div style="font-size:1.5rem;color:var(--primary);margin-bottom:0.5rem;">${percentage}%</div>
+          <p style="color:var(--text-light);margin-bottom:2rem;">${message}</p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+            <button class="btn btn-secondary" onclick="shareScore()">Share Score</button>
+          </div>
+        </div>
+      `;
+
+      if (percentage >= 70 && typeof triggerConfetti === 'function') {
+        triggerConfetti({ count: 150, force: true });
+      }
+    }
+
+    function shareScore() {
+      const percentage = Math.round((quizState.score / quizQuestions.length) * 100);
+      const text = `I scored ${quizState.score}/${quizQuestions.length} (${percentage}%) on the "How Well Do You Know Barnali?" quiz!`;
+      if (navigator.share) {
+        navigator.share({ title: 'Birthday Quiz Score', text: text, url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(text).then(() => showNotification('Score copied!')).catch(() => showNotification(text));
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadWishes);
+  </script>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

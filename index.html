@@ -1,151 +1,628 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <title>SUSNATA CODES - A Code by Susnata Biswas</title>
-  <link rel="stylesheet" href="./dustuuuu.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
+  <!-- SEO Meta Tags -->
+  <title>Happy Birthday Barnali | A Special Celebration</title>
+  <meta name="description" content="A beautiful digital birthday scrapbook celebrating barnali. Filled with memories, love, and special moments.">
+  <meta name="keywords" content="birthday, celebration, memories, scrapbook, happy birthday">
+  <meta name="author" content="Your Loving Friend">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susnatacodes.github.io/birthday-website/">
+  <meta property="og:title" content="Happy Birthday Barnali!">
+  <meta property="og:description" content="A beautiful digital birthday scrapbook filled with love and memories.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:site_name" content="Birthday Celebration">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Happy Birthday Barnali!">
+  <meta name="twitter:description" content="A beautiful digital birthday scrapbook filled with love and memories.">
+  <meta name="twitter:image" content="assets/images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#FF6B9D">
+  <meta name="msapplication-TileColor" content="#FF6B9D">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="css/style.css" as="style">
+  <link rel="preload" href="js/config.js" as="script">
+  <link rel="preload" href="js/main.js" as="script">
+
+  <style>
+    /* Critical CSS for above-the-fold content */
+    .loading-screen { position: fixed; inset: 0; background: #FFF9FB; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: #FF6B9D; z-index: 9999; width: 0%; }
+    .main-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1rem 2rem; }
+    .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  </style>
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<body>
-<!-- partial:index.partial.html -->
-<!--
-
-Follow me on
-Instagram: https://www.instagram.com/capture_withsusnata
-
-
-
--->
-
-<div class="carousel">
-    <div class="carousel-item">
-        <div class="carousel-box">
-            <div class="title">Hey You, Dustuuuu Soul 👋</div>
-            <div class="num">01</div>
-			<img src="https://iili.io/KOg5XZx.webp" />
-        </div>
+  <!-- Loading Screen -->
+  <div class="loading-screen" role="status" aria-label="Loading">
+    <div class="loading-cake">
+      <div class="candle"></div>
+      <div class="cake-frosting"></div>
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
     </div>
-
-    <div class="carousel-item">
-        <div class="carousel-box">
-            <div class="title">I Need To Say 😍</div>
-            <div class="num">02</div>
-			<img src="https://iili.io/KNVzuYF.webp" />
-        </div>
+    <div class="loading-text">Loading surprises<span class="loading-dots"></span></div>
+    <div class="loading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="loading-progress-bar"></div>
     </div>
+  </div>
 
-    <div class="carousel-item">
-        <div class="carousel-box">
-            <div class="title">Keep Sliding, Don’t Stop 😉</div>
-            <div class="num">03</div>
-			<img src="https://iili.io/KOgwlxp.jpg" />
-        </div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="main-header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-text" aria-label="Home">Barnali</a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="memories.html" class="nav-link">Memories</a>
+        <a href="stories.html" class="nav-link">Stories</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="icon-btn theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">You’re Truly So Amazing 🤩</div>
-			<div class="num">04</div>
-			<img src="https://iili.io/KOUjH0u.jpg" />
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item active" aria-label="Home">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="gallery.html" class="bottom-nav-item" aria-label="Gallery">
+        <span class="nav-icon">📸</span>
+        <span>Gallery</span>
+      </a>
+      <a href="memories.html" class="bottom-nav-item" aria-label="Memories">
+        <span class="nav-icon">💌</span>
+        <span>Memories</span>
+      </a>
+      <a href="wishes.html" class="bottom-nav-item" aria-label="Wishes">
+        <span class="nav-icon">🎵</span>
+        <span>Wishes</span>
+      </a>
+      <a href="about.html" class="bottom-nav-item" aria-label="Surprise">
+        <span class="nav-icon">🎁</span>
+        <span>Surprise</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-gradient"></div>
+      </div>
+
+      <div class="floating-container" data-float-emoji="💖" data-float-count="6" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">🎉 Special Day 🎉</div>
+        <h1 class="hero-title">
+          Happy Birthday
+          <span class="hero-name">Barnee</span>
+        </h1>
+        <p class="hero-subtitle">Today we celebrate the most amazing person in our lives. A day filled with love, joy, and beautiful memories!</p>
+        <div class="hero-cta">
+          <a href="#letter" class="btn btn-primary">Open Your Letter 💌</a>
+          <a href="gallery.html" class="btn btn-secondary">View Gallery 📸</a>
         </div>
-	</div>
+      </div>
+    </section>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Cutest Smile, Sweetest Heart 💖</div>
-			<div class="num">05</div>
-			<img src="https://iili.io/KNVqjhN.webp" />
+    <!-- Emotional Letter Section -->
+    <section class="letter-section" id="letter">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">A Letter For You</h2>
+        <p class="section-subtitle animate-on-scroll">Words from the heart</p>
+
+        <div class="letter-card animate-scale">
+          <div class="letter-decorations" aria-hidden="true"></div>
+          <div class="letter-header">
+            <div class="letter-icon">💌</div>
+            <h3>My Dearest Barnali</h3>
+          </div>
+          <div class="letter-content" data-typewriter="Happy Birthday to the most wonderful person I know! On this special day, I want you to know how much you mean to me. Your smile brightens every room, your laughter is the sweetest melody, and your kindness touches every heart around you. May this year bring you endless joy, incredible adventures, and all the love you deserve. You are truly one of a kind, and I am so grateful to have you in my life. Here's to celebrating you today and every day!" data-typewriter-speed="30" data-typewriter-delay="500">
+          </div>
+          <div class="letter-signature">
+            With all my love,<br>
+            Your Loving Friend 💖
+          </div>
         </div>
-	</div>
+      </div>
+    </section>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">You Make Me Melt 🎀</div>
-			<div class="num">06</div>
-			<img src="https://iili.io/KOUUH12.jpg" />
+    <!-- Why You Are Special (Flip Cards) -->
+    <section class="special-section" id="special">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Why You Are Special</h2>
+        <p class="section-subtitle animate-on-scroll">Click on each card to discover</p>
+
+        <div class="flip-cards-grid stagger-children">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">😊</div>
+                <h3 class="flip-card-title">Your Smile</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">✨</div>
+                <h3 class="flip-card-title">Radiant Joy</h3>
+                <p class="flip-card-text">Your smile has the power to light up the darkest days and warm the coldest hearts.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">💝</div>
+                <h3 class="flip-card-title">Your Heart</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🌟</div>
+                <h3 class="flip-card-title">Pure Gold</h3>
+                <p class="flip-card-text">Your kindness knows no bounds. You give love freely and expect nothing in return.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🌈</div>
+                <h3 class="flip-card-title">Your Spirit</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🔥</div>
+                <h3 class="flip-card-title">Unstoppable</h3>
+                <p class="flip-card-text">Your determination and passion inspire everyone around you to be better.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🎨</div>
+                <h3 class="flip-card-title">Your Creativity</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">💫</div>
+                <h3 class="flip-card-title">Magical</h3>
+                <p class="flip-card-text">You see beauty in everything and create wonder with your imagination.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🤗</div>
+                <h3 class="flip-card-title">Your Hugs</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🏠</div>
+                <h3 class="flip-card-title">Home</h3>
+                <p class="flip-card-text">Your embrace feels like coming home - safe, warm, and full of love.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">⭐</div>
+                <h3 class="flip-card-title">Your Dreams</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🚀</div>
+                <h3 class="flip-card-title">Boundless</h3>
+                <p class="flip-card-text">You dream big and work hard. The sky is not the limit for you!</p>
+              </div>
+            </div>
+          </div>
         </div>
-	</div>
+      </div>
+    </section>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Since Meeting You, Sunshine 🌈</div>
-			<div class="num">07</div>
-			<img src="https://iili.io/KOrWWI2.jpg" />
+    <!-- Memory Timeline Preview -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Our Journey</h2>
+        <p class="section-subtitle animate-on-scroll">Moments that made us</p>
+
+        <div class="timeline">
+          <div class="timeline-item animate-fade-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">The Beginning</div>
+              <h4 class="timeline-title">The Day We Met</h4>
+              <p class="timeline-desc">That magical moment when our paths crossed and everything changed forever.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">First Adventure</div>
+              <h4 class="timeline-title">Our First Trip Together</h4>
+              <p class="timeline-desc">Exploring new places, creating memories that would last a lifetime.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-fade-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Special Moments</div>
+              <h4 class="timeline-title">Laughs and Tears</h4>
+              <p class="timeline-desc">Through every joy and challenge, we've grown stronger together.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Today</div>
+              <h4 class="timeline-title">Celebrating You</h4>
+              <p class="timeline-desc">Another year of your beautiful life, and so many more to come!</p>
+            </div>
+          </div>
         </div>
-	</div>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">I Feel Lucky Daily 🍀</div>
-			<div class="num">08</div>
-			<img src="https://iili.io/KOrIz11.jpg" />
+        <div class="text-center mt-lg animate-on-scroll">
+          <a href="memories.html" class="btn btn-primary">View Full Timeline</a>
         </div>
-	</div>
+      </div>
+    </section>
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Confession: Crushing On You 🥰</div>
-			<div class="num">09</div>
-			<img src="https://iili.io/KNVGFvj.webp" />
+    <!-- Photo Gallery Preview -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Photo Gallery</h2>
+        <p class="section-subtitle animate-on-scroll">Captured moments of joy</p>
+
+        <div class="gallery-filters animate-on-scroll">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="moments">Moments</button>
+          <button class="filter-btn" data-filter="adventures">Adventures</button>
+          <button class="filter-btn" data-filter="celebrations">Celebrations</button>
         </div>
-	</div>
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Thank You For Existing Making My World Beautiful ❤️🌎</div>
-			<div class="num">10</div>
-			<img src="https://iili.io/KOUtcga.jpg" />
+
+        <div class="gallery-grid stagger-children">
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo1.jpg">
+            <img src="assets/images/gallery/photo1.jpg" alt="Special moment together" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Beautiful Moments</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo2.jpg">
+            <img src="assets/images/gallery/photo2.jpg" alt="Adventure time" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Our Adventures</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo3.jpg">
+            <img src="assets/images/gallery/photo3.jpg" alt="Celebration" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Celebrations</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo4.jpg">
+            <img src="assets/images/gallery/photo4.jpg" alt="Cherished memory" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Cherished Memories</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo5.jpg">
+            <img src="assets/images/gallery/photo5.jpg" alt="Travel memories" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Travel Diaries</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="celebrations" data-lightbox="assets/images/gallery/photo6.jpg">
+            <img src="assets/images/gallery/photo6.jpg" alt="Party time" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Party Time</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="moments" data-lightbox="assets/images/gallery/photo7.jpg">
+            <img src="assets/images/gallery/photo7.jpg" alt="Quiet moments" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Quiet Moments</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-category="adventures" data-lightbox="assets/images/gallery/photo8.jpg">
+            <img src="assets/images/gallery/photo8.jpg" alt="Exploring together" loading="lazy">
+            <div class="gallery-item-overlay">
+              <span>Exploring Together</span>
+            </div>
+          </div>
         </div>
-	</div>
-</div>
 
+        <div class="text-center mt-lg animate-on-scroll">
+          <a href="gallery.html" class="btn btn-primary">View 3D Gallery</a>
+        </div>
+      </div>
+    </section>
 
+    <!-- Memory Jar Section -->
+    <section class="memory-jar-section" id="memory-jar">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Memory Jar</h2>
+        <p class="section-subtitle animate-on-scroll">Click the jar to reveal a special memory</p>
 
-<a href="https://github.com/SUSNATACODES/SUSNATA" target="_blank" class="logo">C</a>
-<div class="social">
-  <a href="#" target="_blank"
-		><svg>
-			<use xlink:href="#ico-linkedin"></use></svg
-	></a>
-	<a href="https://www.instagram.com/the_dazzling__soul" target="_blank"
-		><svg>
-			<use xlink:href="#ico-instagram"></use></svg
-></a>
-</div>
+        <div class="memory-jar-container animate-scale">
+          <div class="memory-jar" role="button" tabindex="0" aria-label="Click to reveal a memory">
+            <div class="jar-lid"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <div class="jar-glow"></div>
+            </div>
+          </div>
+          <div class="memory-display" aria-live="polite"></div>
+          <p class="text-center mt-sm" style="color: var(--text-muted);">Click the jar to see a memory ✨</p>
+        </div>
+      </div>
+    </section>
 
-<svg style="display: none">
-	<symbol id="ico-instagram" viewBox="0 0 35 35">
-		<circle opacity=".2" cx="17.5" cy="17.5" r="17" stroke="var(--fill)" fill="none"></circle>
-		<path
-			fill-rule="evenodd"
-			clip-rule="evenodd"
-			d="M24.944 20.476c.028-.457.042-1.282.042-2.476s-.014-2.019-.042-2.476c-.056-1.09-.378-1.93-.965-2.517s-1.422-.91-2.503-.965C21.018 12.014 20.194 12 19 12s-2.019.014-2.476.042c-1.081.047-1.92.368-2.517.965s-.918 1.436-.965 2.518C13.014 15.98 13 16.805 13 18c0 1.194.014 2.019.042 2.476.047 1.09.368 1.93.965 2.517s1.436.91 2.518.965c.466.028 1.29.042 2.475.042 1.184 0 2.01-.014 2.476-.042 1.072-.047 1.906-.368 2.503-.965.597-.597.918-1.436.965-2.517ZM19 13.075h-1.427c-.186 0-.438.01-.755.029a11.61 11.61 0 0 0-.797.07c-.215.028-.401.08-.56.154-.26.102-.489.251-.685.447-.196.196-.35.425-.461.685-.056.15-.103.336-.14.56a7.843 7.843 0 0 0-.084.811 7.113 7.113 0 0 0-.014.741c.01.178.01.453 0 .826-.01.373-.01.573 0 .601.01.028.01.228 0 .601s-.01.648 0 .826c.01.177.014.424.014.74 0 .318.028.588.084.812l.14.56c.112.26.265.489.461.685.196.196.425.345.685.447.15.056.336.108.56.154.224.047.49.07.797.07.308 0 .56.01.755.028.196.019.471.019.826 0 .354-.019.554-.019.601 0 .047.019.242.019.587 0s.62-.019.826 0c.205.019.456.01.755-.028.298-.037.569-.06.811-.07.242-.01.424-.06.546-.154.26-.102.494-.251.699-.447a1.75 1.75 0 0 0 .447-.686c.056-.149.103-.335.14-.559.038-.224.066-.494.084-.811.019-.317.023-.564.014-.741a11.82 11.82 0 0 1 0-.826c.01-.373.01-.573 0-.601-.01-.028-.01-.228 0-.601s.01-.648 0-.826c-.01-.177-.014-.424-.014-.74 0-.318-.028-.588-.084-.812l-.14-.56a1.956 1.956 0 0 0-1.147-1.133 3.979 3.979 0 0 0-.545-.153 3.915 3.915 0 0 0-.811-.07c-.326 0-.578-.01-.755-.028a5.916 5.916 0 0 0-.826 0c-.372.019-.568.019-.587 0Zm3.706 2.225c.14-.14.21-.308.21-.504a.57.57 0 0 0-.21-.503.767.767 0 0 0-.517-.21.718.718 0 0 0-.504.21.622.622 0 0 0-.21.503c.01.196.08.364.21.504s.299.21.504.21c.205 0 .377-.07.517-.21ZM22.063 18c0 .849-.298 1.576-.895 2.182a2.882 2.882 0 0 1-2.168.895 3.075 3.075 0 0 1-2.182-.895c-.606-.588-.904-1.315-.895-2.182.01-.867.308-1.594.895-2.182.588-.587 1.315-.886 2.182-.895.867-.01 1.59.29 2.168.895.578.606.876 1.333.895 2.182Zm-1.077 0a1.95 1.95 0 0 0-.573-1.413A1.897 1.897 0 0 0 19 16c-.56 0-1.03.196-1.413.587A2.001 2.001 0 0 0 17 18c-.01.55.186 1.021.587 1.413.401.391.872.587 1.413.587.54 0 1.012-.196 1.413-.587.4-.392.592-.863.573-1.413Z"
-			transform="translate(-1.5 -0.5)"
-			fill="var(--fill)"
-		></path>
-	</symbol>
+    <!-- Video Memories Section -->
+    <section class="video-section" id="videos">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Video Memories</h2>
+        <p class="section-subtitle animate-on-scroll">Moving moments frozen in time</p>
 
-	<symbol id="ico-linkedin" viewBox="0 0 35 35">
-		<circle opacity=".2" cx="17.5" cy="17.5" r="17" stroke="var(--fill)" fill="none"></circle>
-		<path
-			fill-rule="evenodd"
-			clip-rule="evenodd"
-			d="M15.3025 14.0835C15.3025 14.3845 15.1934 14.6403 14.9752 14.851C14.757 15.0617 14.4786 15.167 14.14 15.167C13.8014 15.167 13.5267 15.0617 13.316 14.851C13.1053 14.6403 13 14.3807 13 14.0722C13 13.7637 13.1053 13.5079 13.316 13.3047C13.5267 13.1016 13.8051 13 14.1512 13C14.4974 13 14.772 13.1016 14.9752 13.3047C15.1783 13.5079 15.2874 13.7675 15.3025 14.0835ZM13.0677 23V16.0248H15.2348V23H13.0677ZM16.4763 16.0248C16.5064 16.8676 16.5214 17.6125 16.5214 18.2596V23H18.7111V18.9819C18.7111 18.7111 18.7336 18.5305 18.7788 18.4402C18.9895 17.8984 19.3582 17.6275 19.8849 17.6275C20.6223 17.6275 20.991 18.1317 20.991 19.14V23H23.158V18.8691C23.158 17.8758 22.9285 17.1272 22.4695 16.623C22.0105 16.1189 21.4048 15.8668 20.6524 15.8668C19.6742 15.8668 18.9594 16.243 18.5079 16.9955H18.4628L18.3499 16.0248H16.4763Z"
-			transform="translate(0 -1)"
-			fill="var(--fill)"
-		></path>
-	</symbol>
-</svg>
+        <div class="video-carousel">
+          <div class="video-carousel-track">
+            <div class="video-slide">
+              <div class="video-container">
+                <video controls poster="assets/images/gallery/photo1.jpg" preload="none">
+                  <source src="assets/videos/memory1.mp4" type="video/mp4">
+                  <p>Your browser does not support video playback.</p>
+                </video>
+              </div>
+              <h4 class="text-center mt-sm">Our First Adventure Together</h4>
+            </div>
+          </div>
+        </div>
 
-<div class="cursor"></div>
-<div class="cursor cursor2"></div>
-<!-- partial -->
-  <script  src="./susnatacodes.js"></script>
+        <div class="video-nav animate-on-scroll">
+          <button class="video-nav-btn" aria-label="Previous video">◀</button>
+          <button class="video-nav-btn" aria-label="Next video">▶</button>
+        </div>
+      </div>
+    </section>
 
-</body>
-<!-- partial -->
-  <script  src="./susnatacodes.js"></script>
+    <!-- Surprise Gift Section -->
+    <section class="surprise-section" id="surprise">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">A Special Surprise</h2>
+        <p class="section-subtitle animate-on-scroll">Click the gift box to unlock your surprise</p>
 
+        <div class="animate-scale">
+          <div class="gift-box" role="button" tabindex="0" aria-label="Click to open surprise gift">
+            <div class="gift-box-lid">
+              <div class="gift-box-bow"></div>
+            </div>
+            <div class="gift-box-body">
+              <div class="gift-box-ribbon"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surprise-message">
+          <div class="letter-icon">💖</div>
+          <h3>You Are The Greatest Gift</h3>
+          <p>Having you in my life is the most precious gift I could ever ask for. You bring so much joy, love, and meaning to every single day. This is just a small token to remind you how incredibly special you are. Happy Birthday, my dear!</p>
+          <div class="mt-md">
+            <button class="btn btn-primary" onclick="if(typeof triggerConfetti==='function')triggerConfetti({count:200,force:true})">Celebrate! 🎉</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Dreams Section -->
+    <section class="dreams-section" id="dreams">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Future Dreams</h2>
+        <p class="section-subtitle animate-on-scroll">Wishes for the years ahead</p>
+
+        <div class="dreams-grid stagger-children">
+          <div class="dream-card">
+            <div class="dream-icon">🌍</div>
+            <h4 class="dream-title">Travel The World</h4>
+            <p class="dream-text">Explore new countries, experience different cultures, and create memories across the globe.</p>
+          </div>
+
+          <div class="dream-card">
+            <div class="dream-icon">🎯</div>
+            <h4 class="dream-title">Achieve Greatness</h4>
+            <p class="dream-text">Reach for the stars and accomplish every goal you set your mind to.</p>
+          </div>
+
+          <div class="dream-card">
+            <div class="dream-icon">💕</div>
+            <h4 class="dream-title">Spread Love</h4>
+            <p class="dream-text">Continue touching hearts and making the world a better place with your kindness.</p>
+          </div>
+
+          <div class="dream-card">
+            <div class="dream-icon">🌟</div>
+            <h4 class="dream-title">Shine Bright</h4>
+            <p class="dream-text">Keep being the incredible person you are and inspire everyone around you.</p>
+          </div>
+
+          <div class="dream-card">
+            <div class="dream-icon">📚</div>
+            <h4 class="dream-title">Never Stop Learning</h4>
+            <p class="dream-text">Embrace new knowledge, skills, and experiences every single day.</p>
+          </div>
+
+          <div class="dream-card">
+            <div class="dream-icon">🏠</div>
+            <h4 class="dream-title">Build Dreams</h4>
+            <p class="dream-text">Create the life you've always imagined, one beautiful step at a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Emotional Section -->
+    <section class="final-section" id="final">
+      <div class="floating-container" data-float-emoji="✨" data-float-count="8" aria-hidden="true"></div>
+
+      <div class="final-content">
+        <h2 class="final-title animate-scale">Happy Birthday</h2>
+        <div class="final-message animate-fade-up">
+          <p>As this day comes to a close, remember that you are loved, cherished, and celebrated not just today, but every single day. You make the world a more beautiful place just by being in it.</p>
+          <p style="margin-top: 1rem;">May all your dreams come true. Here's to another amazing year ahead! 🥂</p>
+        </div>
+        <div class="animate-fade-up" style="margin-top: 2rem;">
+          <a href="memories.html" class="btn btn-primary">Replay Memories</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-social">
+        <a href="#" class="footer-social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="footer-social-link" aria-label="Facebook">💬</a>
+        <a href="#" class="footer-social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="footer-social-link" aria-label="GitHub">💻</a>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="memories.html">Memories</a>
+        <a href="stories.html">Stories</a>
+        <a href="wishes.html">Wishes</a>
+      </nav>
+
+      <p class="footer-text">
+        Made with ❤️ for barnee
+      </p>
+      <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.8rem;">
+        Customize this footer in the HTML
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-label="Image preview" aria-modal="true">
+    <button class="lightbox-close" aria-label="Close preview">✕</button>
+    <img class="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <!-- Confetti Container -->
+  <div class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Music Player -->
+  <div class="music-player collapsed">
+    <div class="music-player-header">
+      <span class="music-player-title">🎵 Now Playing</span>
+      <button class="music-player-toggle" aria-label="Toggle player">🎵</button>
+    </div>
+    <div class="music-player-body">
+      <div class="music-track-info">
+        <div class="music-track-name">Happy Birthday</div>
+        <div class="music-track-artist">Traditional</div>
+      </div>
+      <div class="music-progress">
+        <div class="music-progress-bar"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn prev-btn" aria-label="Previous">⏮</button>
+        <button class="music-btn play-btn" aria-label="Play/Pause">▶</button>
+        <button class="music-btn next-btn" aria-label="Next">⏭</button>
+      </div>
+      <div class="music-playlist"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/quiz.js"></script>
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Happy Birthday Barnali",
+    "description": "A beautiful digital birthday scrapbook celebrating Barnali",
+    "url": "https://susnatacodes.github.io/birthday-website/",
+    "author": {
+      "@type": "Person",
+      "name": "Your Loving Friend"
+    }
+  }
+  </script>
 </body>
 </html>

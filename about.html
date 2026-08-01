@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>About | Happy Birthday barnee</title>
+  <meta name="description" content="A heartfelt letter and special moments celebrating Birthday Star Barnali.">
+  <meta property="og:title" content="About | Birthday Celebration">
+  <meta property="og:description" content="A letter from the heart.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/images/icons/favicon.svg">
+  <meta name="theme-color" content="#FF6B9D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .loading-screen{position:fixed;inset:0;background:#FFF9FB;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;background:#FF6B9D;z-index:9999;width:0%}
+    .main-header{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 2rem}
+
+    /* Countdown styles */
+    .countdown-timer { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .countdown-item { background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1rem 1.5rem; text-align: center; min-width: 80px; }
+    .countdown-number { display: block; font-family: var(--font-heading); font-size: 2.5rem; color: var(--primary); line-height: 1; }
+    .countdown-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="loading-screen" role="status" aria-label="Loading">
+    <div class="loading-cake"><div class="candle"></div><div class="cake-frosting"></div><div class="cake-top"></div><div class="cake-body"></div></div>
+    <div class="loading-text">Loading<span class="loading-dots"></span></div>
+    <div class="loading-progress"><div class="loading-progress-bar"></div></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="main-header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-text" aria-label="Home">Barnali</a>
+      <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="memories.html" class="nav-link">Memories</a>
+        <a href="stories.html" class="nav-link">Stories</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon">🌙</span></button>
+        <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile navigation">
+    <div class="bottom-nav-items">
+      <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span>Home</span></a>
+      <a href="gallery.html" class="bottom-nav-item"><span class="nav-icon">📸</span><span>Gallery</span></a>
+      <a href="memories.html" class="bottom-nav-item"><span class="nav-icon">💌</span><span>Memories</span></a>
+      <a href="wishes.html" class="bottom-nav-item"><span class="nav-icon">🎵</span><span>Wishes</span></a>
+      <a href="about.html" class="bottom-nav-item active"><span class="nav-icon">🎁</span><span>Surprise</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section" style="min-height: 50vh; padding-top: 7rem;">
+      <div class="hero-bg" aria-hidden="true"><div class="hero-bg-gradient"></div></div>
+      <div class="hero-content">
+        <h1 class="hero-title" style="font-size: clamp(2.5rem, 7vw, 4rem);">About Barnali</h1>
+        <p class="hero-subtitle">The person who makes every day brighter</p>
+      </div>
+    </section>
+
+    <!-- Emotional Letter -->
+    <section class="letter-section" id="letter">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">A Letter For You</h2>
+        <p class="section-subtitle animate-on-scroll">Words from my heart to yours</p>
+
+        <div class="letter-card animate-scale">
+          <div class="letter-decorations" aria-hidden="true"></div>
+          <div class="letter-header">
+            <div class="letter-icon">💌</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--primary);">My Dearest Barnali</h3>
+          </div>
+          <div class="letter-content" id="letterContent" style="font-family: var(--font-heading); font-size: clamp(1.1rem, 3vw, 1.3rem); line-height: 2; color: var(--text);">
+            <span id="typewriterText"></span><span class="typing-cursor"></span>
+          </div>
+          <div class="letter-signature">
+            With all my love,<br>
+            Sush 💖
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section" id="countdown" style="background: var(--background-alt);">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Counting Down To Your Special Day</h2>
+        <p class="section-subtitle animate-on-scroll">Every second brings us closer to the celebration</p>
+
+        <div class="countdown-timer animate-on-scroll" data-target-date="2026-01-01T00:00:00">
+          <div class="countdown-item">
+            <span class="countdown-number" data-count="365">0</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" data-count="24">0</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" data-count="60">0</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" data-count="60">0</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why You Are Special -->
+    <section class="special-section" id="special">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Why You Are Special</h2>
+        <p class="section-subtitle animate-on-scroll">Click each card to discover</p>
+
+        <div class="flip-cards-grid stagger-children">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">😊</div>
+                <h3 class="flip-card-title">Your Smile</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">✨</div>
+                <h3 class="flip-card-title">Radiant Joy</h3>
+                <p class="flip-card-text">Your smile lights up every room and warms every heart around you.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">💝</div>
+                <h3 class="flip-card-title">Your Heart</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🌟</div>
+                <h3 class="flip-card-title">Pure Gold</h3>
+                <p class="flip-card-text">Your kindness and compassion make the world a better place.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🌈</div>
+                <h3 class="flip-card-title">Your Spirit</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🔥</div>
+                <h3 class="flip-card-title">Unstoppable</h3>
+                <p class="flip-card-text">Your determination inspires everyone around you to dream bigger.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🎨</div>
+                <h3 class="flip-card-title">Your Creativity</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">💫</div>
+                <h3 class="flip-card-title">Magical</h3>
+                <p class="flip-card-text">You see beauty in everything and create wonder with your imagination.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">🤗</div>
+                <h3 class="flip-card-title">Your Hugs</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🏠</div>
+                <h3 class="flip-card-title">Home</h3>
+                <p class="flip-card-text">Your embrace feels like coming home - safe, warm, and full of love.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="flip-card-icon">⭐</div>
+                <h3 class="flip-card-title">Your Dreams</h3>
+                <p class="flip-card-text">Tap to reveal</p>
+              </div>
+              <div class="flip-card-back">
+                <div class="flip-card-icon">🚀</div>
+                <h3 class="flip-card-title">Boundless</h3>
+                <p class="flip-card-text">You dream big and work hard. The sky is not the limit for you!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Dreams -->
+    <section class="dreams-section" id="dreams" style="background: var(--background-alt);">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">Future Dreams & Wishes</h2>
+        <p class="section-subtitle animate-on-scroll">Hopes for the years ahead</p>
+
+        <div class="dreams-grid stagger-children">
+          <div class="dream-card">
+            <div class="dream-icon">🌍</div>
+            <h4 class="dream-title">Travel The World</h4>
+            <p class="dream-text">Explore new countries, experience different cultures, and create memories across the globe.</p>
+          </div>
+          <div class="dream-card">
+            <div class="dream-icon">🎯</div>
+            <h4 class="dream-title">Achieve Greatness</h4>
+            <p class="dream-text">Reach for the stars and accomplish every goal you set your mind to.</p>
+          </div>
+          <div class="dream-card">
+            <div class="dream-icon">💕</div>
+            <h4 class="dream-title">Spread Love</h4>
+            <p class="dream-text">Continue touching hearts and making the world a better place with your kindness.</p>
+          </div>
+          <div class="dream-card">
+            <div class="dream-icon">🌟</div>
+            <h4 class="dream-title">Shine Bright</h4>
+            <p class="dream-text">Keep being the incredible person you are and inspire everyone around you.</p>
+          </div>
+          <div class="dream-card">
+            <div class="dream-icon">📚</div>
+            <h4 class="dream-title">Never Stop Learning</h4>
+            <p class="dream-text">Embrace new knowledge, skills, and experiences every single day.</p>
+          </div>
+          <div class="dream-card">
+            <div class="dream-icon">🏠</div>
+            <h4 class="dream-title">Build Dreams</h4>
+            <p class="dream-text">Create the life you've always imagined, one beautiful step at a time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surprise Gift Section -->
+    <section class="surprise-section" id="surprise">
+      <div class="section-container">
+        <h2 class="section-title animate-on-scroll">A Special Surprise</h2>
+        <p class="section-subtitle animate-on-scroll">Click the gift box to unlock your surprise</p>
+
+        <div class="animate-scale">
+          <div class="gift-box" role="button" tabindex="0" aria-label="Click to open surprise gift" onclick="openGift()">
+            <div class="gift-box-lid"><div class="gift-box-bow"></div></div>
+            <div class="gift-box-body"><div class="gift-box-ribbon"></div></div>
+          </div>
+        </div>
+
+        <div class="surprise-message" id="surpriseMessage">
+          <div class="letter-icon">💖</div>
+          <h3>You Are The Greatest Gift</h3>
+          <p>Having you in my life is the most precious gift I could ever ask for. You bring so much joy, love, and meaning to every single day.</p>
+          <div class="mt-md">
+            <button class="btn btn-primary" onclick="celebrate()">Celebrate! 🎉</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-social">
+        <a href="#" class="footer-social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="footer-social-link" aria-label="Facebook">💬</a>
+        <a href="#" class="footer-social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="footer-social-link" aria-label="GitHub">💻</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="memories.html">Memories</a><a href="stories.html">Stories</a><a href="wishes.html">Wishes</a>
+      </nav>
+      <p class="footer-text">Made with ❤️ for Barnee</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <div class="confetti-container" aria-hidden="true"></div>
+
+  <div class="music-player collapsed">
+    <div class="music-player-header">
+      <span class="music-player-title">🎵 Now Playing</span>
+      <button class="music-player-toggle" aria-label="Toggle player">🎵</button>
+    </div>
+    <div class="music-player-body">
+      <div class="music-track-info"><div class="music-track-name">Happy Birthday</div><div class="music-track-artist">Traditional</div></div>
+      <div class="music-progress"><div class="music-progress-bar"></div></div>
+      <div class="music-controls">
+        <button class="music-btn prev-btn" aria-label="Previous">⏮</button>
+        <button class="music-btn play-btn" aria-label="Play/Pause">▶</button>
+        <button class="music-btn next-btn" aria-label="Next">⏭</button>
+      </div>
+      <div class="music-playlist"></div>
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect
+    const letterText = "Happy Birthday to the most wonderful person I know! On this special day, I want you to know how much you mean to me. Your smile brightens every room, your laughter is the sweetest melody, and your kindness touches every heart around you. May this year bring you endless joy, incredible adventures, and all the love you deserve. You are truly one of a kind, and I am so grateful to have you in my life. Here's to celebrating you today and every day!";
+
+    function typeWriter() {
+      const el = document.getElementById('typewriterText');
+      if (!el) return;
+
+      let i = 0;
+      const speed = 30;
+
+      function type() {
+        if (i < letterText.length) {
+          el.textContent += letterText.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+
+      // Start after a delay
+      setTimeout(type, 800);
+    }
+
+    // Countdown timer
+    function initCountdown() {
+      const timer = document.querySelector('.countdown-timer');
+      if (!timer) return;
+
+      const targetDate = new Date(timer.dataset.targetDate || '2026-01-01T00:00:00');
+      const numberEls = timer.querySelectorAll('.countdown-number');
+
+      function update() {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          numberEls.forEach(el => el.textContent = '00');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        numberEls[0].textContent = String(days).padStart(2, '0');
+        numberEls[1].textContent = String(hours).padStart(2, '0');
+        numberEls[2].textContent = String(minutes).padStart(2, '0');
+        numberEls[3].textContent = String(seconds).padStart(2, '0');
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Gift box
+    let giftOpened = false;
+    function openGift() {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      const box = document.querySelector('.gift-box');
+      box.classList.add('open');
+
+      setTimeout(() => {
+        document.getElementById('surpriseMessage').classList.add('visible');
+      }, 600);
+
+      // Trigger confetti
+      triggerConfettiEffect();
+    }
+
+    function celebrate() {
+      triggerConfettiEffect();
+    }
+
+    function triggerConfettiEffect() {
+      const container = document.querySelector('.confetti-container') || document.body;
+      const colors = ['#FF6B9D', '#FFD6E8', '#FFF4B8', '#FF8FB3', '#FFE4A0'];
+
+      for (let i = 0; i < 100; i++) {
+        const piece = document.createElement('div');
+        const size = Math.random() * 10 + 5;
+        piece.style.cssText = `
+          position: fixed; top: -20px; left: ${Math.random() * 100}%;
+          width: ${size}px; height: ${size}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          z-index: 9998; pointer-events: none;
+          animation: confettiFall ${Math.random() * 3 + 2}s linear forwards;
+          animation-delay: ${Math.random() * 2}s;
+        `;
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      typeWriter();
+      initCountdown();
+    });
+  </script>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
